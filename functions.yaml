@@ -1,0 +1,549 @@
+# bof-check knowledge base: C functions that can cause buffer overflow (BOF)
+# and their safer alternatives. Scope: buffer overflow only (stack & heap).
+#
+# Classification rule (deterministic, verifiable):
+#   overflow_possible: true  -> the call has NO parameter bounding the write to the
+#                               destination (no size, no width, no "allocate" mode):
+#                               long enough input always overflows.
+#   overflow_possible: maybe -> the function has a bound (size / count / scanf width /
+#                               NULL-allocate mode) but overflows when the bound is
+#                               missing or wrong. `condition` is REQUIRED.
+#   overflow_possible: false -> control group: cannot write out of bounds (read-only).
+#                               Missing '\0' may cause an over-READ, not a BOF-write.
+#
+# `args` (optional): 0-based argument positions used by the scanner (step 3.2):
+#   dest = destination buffer, size = bound argument (list = product, e.g. fread),
+#   format = format-string argument.
+# Verdict does NOT depend on compiler version; `availability` is informational only.
+
+meta:
+  version: 1
+  generated: "2026-12-13"
+  categories: [input, copy, concat, format-to-buffer, memory, path]
+  general_sources:
+    - "https://cwe.mitre.org/data/definitions/120.html"   # Classic buffer overflow
+    - "https://cwe.mitre.org/data/definitions/121.html"   # Stack-based BOF
+    - "https://cwe.mitre.org/data/definitions/122.html"   # Heap-based BOF
+    - "https://cwe.mitre.org/data/definitions/787.html"   # Out-of-bounds write
+    - "https://cwe.mitre.org/data/definitions/125.html"   # Out-of-bounds read
+    - "https://cwe.mitre.org/data/definitions/126.html"   # Buffer over-read
+    - "https://cwe.mitre.org/data/definitions/242.html"   # Inherently dangerous function
+    - "https://cwe.mitre.org/data/definitions/676.html"   # Potentially dangerous function
+    - "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/recommendations/miscellaneous-msc/msc24-c"
+    - "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/characters-and-strings-str/str31-c"
+    - "https://wiki.sei.cmu.edu/confluence/display/c/STR07-C.+Use+the+bounds-checking+interfaces+for+string+manipulation"
+    - "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)"   # SDL Banned Function Calls
+    - "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/28719-banned-api-usage-use-updated-function-replacement"
+    - "https://www.microsoft.com/en-us/security/blog/2012/08/30/microsofts-free-security-tools-banned-h/"
+    - "https://man.openbsd.org/strlcpy"
+    - "https://www.usenix.org/legacy/event/usenix99/full_papers/millert/millert_html/index.html"
+    - "https://sourceware.org/bugzilla/show_bug.cgi?id=178"                       # strlcpy/strlcat in glibc 2.38
+    - "https://pubs.opengroup.org/onlinepubs/9799919799/functions/strlcpy.html"   # POSIX.1-2024
+    - "https://open-std.org/JTC1/sc22/wg14/www/docs/n1967.htm"                    # Annex K field experience
+
+functions:
+
+  # ------------------------------------------------------------------ input
+  - name: gets
+    overflow_possible: true
+    access: write
+    category: input
+    condition: null
+    reason: "Đọc stdin tới `'\\n'`/EOF, không có tham số size đích; không thể dùng an toàn (CWE-242)."
+    safe_alternative: ["fgets", "getline", "gets_s"]
+    availability:
+      always: false
+      standard: "C89"
+      removed_in: "C11"
+      note: "glibc ≥ 2.16 không khai báo khi biên dịch theo C11; man-pages đánh dấu `[[deprecated]]`."
+    args: { dest: 0 }
+    cwe: [242, 120, 787]
+    sources:
+      - "https://cwe.mitre.org/data/definitions/242.html"
+      - "https://man7.org/linux/man-pages/man3/gets.3.html"
+      - "https://en.cppreference.com/w/c/io/gets"
+      - "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/recommendations/miscellaneous-msc/msc24-c"
+      - "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)"
+
+  - name: scanf
+    overflow_possible: maybe
+    access: write
+    category: input
+    condition: "Format có `%s` hoặc `%[...]` không ghi width (hoặc width > kích thước buffer − 1)."
+    reason: "`%s`/`%[` không width đọc tới khoảng trắng, không giới hạn số byte ghi vào đối số đích."
+    safe_alternative: ["scanf với width (vd `%31s`)", "fgets + sscanf", "scanf_s"]
+    availability: { always: true, standard: "C89", note: "scanf_s thuộc Annex K (tùy chọn): MSVC có, glibc không." }
+    args: { format: 0 }
+    cwe: [676, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/scanf.3.html"
+      - "https://en.cppreference.com/w/c/io/fscanf"
+      - "https://cwe.mitre.org/data/definitions/120.html"
+      - "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)"
+
+  - name: fscanf
+    overflow_possible: maybe
+    access: write
+    category: input
+    condition: "Format có `%s` hoặc `%[...]` không ghi width (hoặc width > kích thước buffer − 1)."
+    reason: "Giống scanf nhưng đọc từ FILE*; `%s` không width không giới hạn số byte ghi."
+    safe_alternative: ["fscanf với width (vd `%31s`)", "fgets + sscanf", "fscanf_s"]
+    availability: { always: true, standard: "C89", note: "fscanf_s thuộc Annex K (tùy chọn)." }
+    args: { format: 1 }
+    cwe: [676, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/scanf.3.html"
+      - "https://en.cppreference.com/w/c/io/fscanf"
+      - "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/recommendations/miscellaneous-msc/msc24-c"
+
+  - name: sscanf
+    overflow_possible: maybe
+    access: write
+    category: input
+    condition: "Format có `%s` hoặc `%[...]` không ghi width (hoặc width > kích thước buffer − 1)."
+    reason: "Giống scanf nhưng đọc từ chuỗi; chuỗi nguồn dài hơn buffer đích sẽ tràn khi `%s` không width."
+    safe_alternative: ["sscanf với width (vd `%31s`)", "sscanf_s"]
+    availability: { always: true, standard: "C89", note: "sscanf_s thuộc Annex K (tùy chọn)." }
+    args: { format: 1 }
+    cwe: [676, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/sscanf.3.html"
+      - "https://en.cppreference.com/w/c/io/fscanf"
+      - "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)"
+
+  - name: vscanf
+    overflow_possible: maybe
+    access: write
+    category: input
+    condition: "Format có `%s` hoặc `%[...]` không ghi width."
+    reason: "Biến thể va_list của scanf, cùng cơ chế tràn."
+    safe_alternative: ["vscanf với width", "vscanf_s"]
+    availability: { always: true, standard: "C99" }
+    args: { format: 0 }
+    cwe: [676, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/scanf.3.html"
+      - "https://en.cppreference.com/w/c/io/vfscanf"
+
+  - name: vfscanf
+    overflow_possible: maybe
+    access: write
+    category: input
+    condition: "Format có `%s` hoặc `%[...]` không ghi width."
+    reason: "Biến thể va_list của fscanf, cùng cơ chế tràn."
+    safe_alternative: ["vfscanf với width", "vfscanf_s"]
+    availability: { always: true, standard: "C99" }
+    args: { format: 1 }
+    cwe: [676, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/scanf.3.html"
+      - "https://en.cppreference.com/w/c/io/vfscanf"
+
+  - name: vsscanf
+    overflow_possible: maybe
+    access: write
+    category: input
+    condition: "Format có `%s` hoặc `%[...]` không ghi width."
+    reason: "Biến thể va_list của sscanf, cùng cơ chế tràn."
+    safe_alternative: ["vsscanf với width", "vsscanf_s"]
+    availability: { always: true, standard: "C99" }
+    args: { format: 1 }
+    cwe: [676, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/scanf.3.html"
+      - "https://en.cppreference.com/w/c/io/vfscanf"
+
+  - name: fgets
+    overflow_possible: maybe
+    access: write
+    category: input
+    condition: "Tham số size lớn hơn kích thước thật của buffer (vd `fgets(buf, 256, fp)` với char buf[64])."
+    reason: "fgets ghi tối đa size−1 byte + `'\\0'`; an toàn khi size ≤ `sizeof(buf)`, tràn nếu size khai sai."
+    safe_alternative: ["`fgets(buf, sizeof buf, fp)`", "getline"]
+    availability: { always: true, standard: "C89" }
+    args: { dest: 0, size: 1 }
+    cwe: [805, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/fgets.3.html"
+      - "https://en.cppreference.com/w/c/io/fgets"
+      - "https://cwe.mitre.org/data/definitions/805.html"
+      - "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/characters-and-strings-str/str31-c"
+
+  # ------------------------------------------------------------------ copy
+  - name: strcpy
+    overflow_possible: true
+    access: write
+    category: copy
+    condition: null
+    reason: "Copy tới khi gặp `'\\0'` nguồn, không kiểm tra size đích."
+    safe_alternative: ["strlcpy", "snprintf", "strcpy_s"]
+    availability: { always: true, standard: "C89" }
+    args: { dest: 0 }
+    cwe: [676, 120, 787]
+    sources:
+      - "https://cwe.mitre.org/data/definitions/676.html"
+      - "https://cwe.mitre.org/data/definitions/120.html"
+      - "https://man7.org/linux/man-pages/man3/strcpy.3.html"
+      - "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/characters-and-strings-str/str31-c"
+      - "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/28719-banned-api-usage-use-updated-function-replacement"
+
+  - name: stpcpy
+    overflow_possible: true
+    access: write
+    category: copy
+    condition: null
+    reason: "Như strcpy (trả con trỏ tới cuối chuỗi đích), không có tham số size đích."
+    safe_alternative: ["strlcpy", "snprintf"]
+    availability: { always: false, standard: "POSIX.1-2008", note: "Không thuộc ISO C; không có trên MSVC." }
+    args: { dest: 0 }
+    cwe: [676, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/stpcpy.3.html"
+      - "https://cwe.mitre.org/data/definitions/120.html"
+
+  - name: wcscpy
+    overflow_possible: true
+    access: write
+    category: copy
+    condition: null
+    reason: "Bản wide-char của strcpy: copy tới `L'\\0'`, không kiểm tra size đích."
+    safe_alternative: ["wcslcpy", "wcscpy_s", "swprintf"]
+    availability: { always: true, standard: "C95 (Amendment 1)", note: "wcslcpy: POSIX.1-2024, glibc ≥ 2.38." }
+    args: { dest: 0 }
+    cwe: [676, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/wcscpy.3.html"
+      - "https://en.cppreference.com/w/c/string/wide/wcscpy"
+      - "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)"
+
+  - name: strncpy
+    overflow_possible: maybe
+    access: write
+    category: copy
+    condition: "n > `sizeof(dest)`; hoặc n = `sizeof(dest)` và nguồn dài ≥ n → đích KHÔNG kết thúc `'\\0'`, gây over-read/overflow ở thao tác sau."
+    reason: "Có bound n nhưng không đảm bảo `'\\0'`; SDL cấm (không được dùng làm hàm thay thế cho strcpy)."
+    safe_alternative: ["strlcpy", "snprintf", "strncpy_s"]
+    availability: { always: true, standard: "C89" }
+    args: { dest: 0, size: 2 }
+    cwe: [676, 170, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/strncpy.3.html"
+      - "https://en.cppreference.com/w/c/string/byte/strncpy"
+      - "https://cwe.mitre.org/data/definitions/170.html"
+      - "https://www.usenix.org/legacy/event/usenix99/full_papers/millert/millert_html/index.html"
+      - "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)"
+
+  - name: stpncpy
+    overflow_possible: maybe
+    access: write
+    category: copy
+    condition: "n > `sizeof(dest)`, hoặc nguồn dài ≥ n làm đích không có `'\\0'`."
+    reason: "Giống strncpy (POSIX), cùng vấn đề bound/null-termination."
+    safe_alternative: ["strlcpy", "snprintf"]
+    availability: { always: false, standard: "POSIX.1-2008", note: "Không thuộc ISO C." }
+    args: { dest: 0, size: 2 }
+    cwe: [676, 170, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/stpncpy.3.html"
+      - "https://cwe.mitre.org/data/definitions/170.html"
+
+  - name: wcsncpy
+    overflow_possible: maybe
+    access: write
+    category: copy
+    condition: "n (tính theo wchar_t, KHÔNG phải byte) > số phần tử của dest; hay dùng nhầm `sizeof(dest)` (byte) làm n."
+    reason: "Bản wide-char của strncpy; thêm bẫy đơn vị n là ký tự rộng."
+    safe_alternative: ["wcslcpy", "wcsncpy_s"]
+    availability: { always: true, standard: "C95 (Amendment 1)" }
+    args: { dest: 0, size: 2 }
+    cwe: [676, 170, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/wcsncpy.3.html"
+      - "https://en.cppreference.com/w/c/string/wide/wcsncpy"
+
+  # ------------------------------------------------------------------ concat
+  - name: strcat
+    overflow_possible: true
+    access: write
+    category: concat
+    condition: null
+    reason: "Nối nguồn vào sau `'\\0'` của đích, không biết dung lượng còn lại của đích."
+    safe_alternative: ["strlcat", "snprintf", "strcat_s"]
+    availability: { always: true, standard: "C89" }
+    args: { dest: 0 }
+    cwe: [676, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/strcat.3.html"
+      - "https://cwe.mitre.org/data/definitions/120.html"
+      - "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)"
+      - "https://man.openbsd.org/strlcat"
+
+  - name: wcscat
+    overflow_possible: true
+    access: write
+    category: concat
+    condition: null
+    reason: "Bản wide-char của strcat, không biết dung lượng còn lại của đích."
+    safe_alternative: ["wcslcat", "wcscat_s"]
+    availability: { always: true, standard: "C95 (Amendment 1)", note: "wcslcat: POSIX.1-2024, glibc ≥ 2.38." }
+    args: { dest: 0 }
+    cwe: [676, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/wcscat.3.html"
+      - "https://en.cppreference.com/w/c/string/wide/wcscat"
+      - "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)"
+
+  - name: strncat
+    overflow_possible: maybe
+    access: write
+    category: concat
+    condition: "n > `sizeof(dest)` − `strlen(dest)` − 1 (n là số byte TỐI ĐA nối thêm, không phải size đích; strncat luôn ghi thêm `'\\0'`). Lỗi hay gặp: `strncat(d, s, sizeof d)`."
+    reason: "Ngữ nghĩa n dễ hiểu sai → off-by-one hoặc tràn; SDL cấm."
+    safe_alternative: ["strlcat", "strncat_s", "snprintf"]
+    availability: { always: true, standard: "C89" }
+    args: { dest: 0, size: 2 }
+    cwe: [676, 193, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/strncat.3.html"
+      - "https://cwe.mitre.org/data/definitions/193.html"
+      - "https://www.usenix.org/legacy/event/usenix99/full_papers/millert/millert_html/index.html"
+      - "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)"
+
+  - name: wcsncat
+    overflow_possible: maybe
+    access: write
+    category: concat
+    condition: "n > (số phần tử dest − `wcslen(dest)` − 1), tính theo wchar_t."
+    reason: "Bản wide-char của strncat, cùng bẫy ngữ nghĩa n."
+    safe_alternative: ["wcslcat", "wcsncat_s"]
+    availability: { always: true, standard: "C95 (Amendment 1)" }
+    args: { dest: 0, size: 2 }
+    cwe: [676, 193, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/wcsncat.3.html"
+      - "https://en.cppreference.com/w/c/string/wide/wcsncat"
+
+  # ------------------------------------------------------------------ format-to-buffer
+  - name: sprintf
+    overflow_possible: true
+    access: write
+    category: format-to-buffer
+    condition: null
+    reason: "Ghi kết quả định dạng vào buffer mà không có tham số size đích; độ dài kết quả phụ thuộc dữ liệu."
+    safe_alternative: ["snprintf", "sprintf_s"]
+    availability: { always: true, standard: "C89" }
+    args: { dest: 0, format: 1 }
+    cwe: [676, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/sprintf.3.html"
+      - "https://en.cppreference.com/w/c/io/fprintf"
+      - "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)"
+      - "https://wiki.sei.cmu.edu/confluence/display/c/STR07-C.+Use+the+bounds-checking+interfaces+for+string+manipulation"
+
+  - name: vsprintf
+    overflow_possible: true
+    access: write
+    category: format-to-buffer
+    condition: null
+    reason: "Biến thể va_list của sprintf, không có size đích."
+    safe_alternative: ["vsnprintf", "vsprintf_s"]
+    availability: { always: true, standard: "C89" }
+    args: { dest: 0, format: 1 }
+    cwe: [676, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/vsprintf.3.html"
+      - "https://en.cppreference.com/w/c/io/vfprintf"
+      - "https://learn.microsoft.com/en-us/previous-versions/bb288454(v=msdn.10)"
+
+  # ------------------------------------------------------------------ memory
+  - name: memcpy
+    overflow_possible: maybe
+    access: write
+    category: memory
+    condition: "n > kích thước dest (n thường lấy từ dữ liệu ngoài / độ dài nguồn)."
+    reason: "Copy đúng n byte, không biết size đích; an toàn chỉ khi n ≤ `sizeof(dest)`. SDL bổ sung vào danh sách cấm (2009)."
+    safe_alternative: ["memcpy_s", "kiểm tra n ≤ `sizeof(dest)` trước khi gọi"]
+    availability: { always: true, standard: "C89" }
+    args: { dest: 0, size: 2 }
+    cwe: [805, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/memcpy.3.html"
+      - "https://cwe.mitre.org/data/definitions/805.html"
+      - "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/28719-banned-api-usage-use-updated-function-replacement"
+
+  - name: memmove
+    overflow_possible: maybe
+    access: write
+    category: memory
+    condition: "n > kích thước dest."
+    reason: "Như memcpy (cho phép vùng chồng lấn), không kiểm tra size đích."
+    safe_alternative: ["memmove_s", "kiểm tra n ≤ `sizeof(dest)` trước khi gọi"]
+    availability: { always: true, standard: "C89" }
+    args: { dest: 0, size: 2 }
+    cwe: [805, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/memmove.3.html"
+      - "https://cwe.mitre.org/data/definitions/805.html"
+
+  - name: memset
+    overflow_possible: maybe
+    access: write
+    category: memory
+    condition: "n > kích thước vùng nhớ s (vd `memset(p, 0, sizeof(*p) * count)` với count sai)."
+    reason: "Ghi n byte, không kiểm tra kích thước vùng đích."
+    safe_alternative: ["memset_s", "explicit_bzero", "kiểm tra n ≤ `sizeof(dest)`"]
+    availability: { always: true, standard: "C89" }
+    args: { dest: 0, size: 2 }
+    cwe: [805, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/memset.3.html"
+      - "https://cwe.mitre.org/data/definitions/805.html"
+
+  - name: bcopy
+    overflow_possible: maybe
+    access: write
+    category: memory
+    condition: "n > kích thước dest (chú ý: thứ tự đối số là (src, dest, n), ngược memcpy)."
+    reason: "Hàm BSD cũ tương đương memmove, không kiểm tra size đích."
+    safe_alternative: ["memmove", "memmove_s"]
+    availability:
+      always: false
+      standard: "4.3BSD / POSIX.1-2001 (LEGACY)"
+      removed_in: "POSIX.1-2008"
+      note: "Không có trên MSVC."
+    args: { dest: 1, size: 2 }
+    cwe: [805, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/bcopy.3.html"
+      - "https://cwe.mitre.org/data/definitions/805.html"
+
+  - name: read
+    overflow_possible: maybe
+    access: write
+    category: memory
+    condition: "count > kích thước buf."
+    reason: "Đọc tối đa count byte từ fd vào buf; tràn nếu count khai lớn hơn buf."
+    safe_alternative: ["`read(fd, buf, sizeof buf)`"]
+    availability: { always: false, standard: "POSIX.1-2001", note: "MSVC dùng _read." }
+    args: { dest: 1, size: 2 }
+    cwe: [805, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man2/read.2.html"
+      - "https://cwe.mitre.org/data/definitions/805.html"
+
+  - name: fread
+    overflow_possible: maybe
+    access: write
+    category: memory
+    condition: "size × nmemb > kích thước ptr."
+    reason: "Đọc size×nmemb byte vào ptr, không kiểm tra kích thước vùng đích."
+    safe_alternative: ["`fread(buf, 1, sizeof buf, fp)`", "fread_s"]
+    availability: { always: true, standard: "C89", note: "fread_s là hàm riêng của MSVC." }
+    args: { dest: 0, size: [1, 2] }
+    cwe: [805, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/fread.3.html"
+      - "https://en.cppreference.com/w/c/io/fread"
+      - "https://cwe.mitre.org/data/definitions/805.html"
+
+  - name: recv
+    overflow_possible: maybe
+    access: write
+    category: memory
+    condition: "len > kích thước buf (dữ liệu mạng do bên ngoài kiểm soát)."
+    reason: "Nhận tối đa len byte từ socket vào buf; tràn nếu len khai lớn hơn buf."
+    safe_alternative: ["`recv(fd, buf, sizeof buf, flags)`"]
+    availability: { always: false, standard: "POSIX.1-2001", note: "Windows: Winsock recv (cùng chữ ký, len là int)." }
+    args: { dest: 1, size: 2 }
+    cwe: [805, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man2/recv.2.html"
+      - "https://cwe.mitre.org/data/definitions/805.html"
+
+  # ------------------------------------------------------------------ path
+  - name: getwd
+    overflow_possible: true
+    access: write
+    category: path
+    condition: null
+    reason: "Không có tham số size; mặc định buf ≥ PATH_MAX, nhưng PATH_MAX có thể không phải hằng → không đảm bảo an toàn."
+    safe_alternative: ["getcwd"]
+    availability:
+      always: false
+      standard: "4.2BSD / POSIX.1-2001 (LEGACY)"
+      removed_in: "POSIX.1-2008"
+      note: "glibc đánh dấu deprecated; không có trên MSVC."
+    args: { dest: 0 }
+    cwe: [676, 120, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/getwd.3.html"
+      - "https://cwe.mitre.org/data/definitions/676.html"
+
+  - name: realpath
+    overflow_possible: maybe
+    access: write
+    category: path
+    condition: "resolved_path khác NULL và buffer < PATH_MAX (hoặc PATH_MAX không xác định). Truyền NULL thì hàm tự malloc → an toàn."
+    reason: "Bản POSIX.1-2001 'broken by design': không có cách xác định size buffer đích phù hợp."
+    safe_alternative: ["`realpath(path, NULL)` rồi `free()`"]
+    availability: { always: false, standard: "POSIX.1-2001", note: "MSVC dùng _fullpath." }
+    args: { dest: 1 }
+    cwe: [676, 787]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/realpath.3.html"
+      - "https://cwe.mitre.org/data/definitions/676.html"
+
+  # ------------------------------------------------------------------ control group (no BOF-write)
+  - name: strcmp
+    overflow_possible: false
+    access: read
+    category: copy
+    condition: null
+    reason: "Chỉ đọc hai chuỗi để so sánh, không ghi vào buffer nào. Thiếu `'\\0'` chỉ gây over-read (CWE-126), không phải BOF-write."
+    safe_alternative: []
+    availability: { always: true, standard: "C89" }
+    cwe: [126]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/strcmp.3.html"
+      - "https://cwe.mitre.org/data/definitions/126.html"
+      - "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/characters-and-strings-str/str32-c"
+
+  - name: strncmp
+    overflow_possible: false
+    access: read
+    category: copy
+    condition: null
+    reason: "Chỉ đọc tối đa n ký tự để so sánh, không ghi."
+    safe_alternative: []
+    availability: { always: true, standard: "C89" }
+    cwe: [125]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/strncmp.3.html"
+      - "https://cwe.mitre.org/data/definitions/125.html"
+
+  - name: strlen
+    overflow_possible: false
+    access: read
+    category: copy
+    condition: null
+    reason: "Chỉ đọc tới `'\\0'` để đếm độ dài, không ghi. Thiếu `'\\0'` → over-read (CWE-126); có thể dùng strnlen."
+    safe_alternative: []
+    availability: { always: true, standard: "C89" }
+    cwe: [126]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/strlen.3.html"
+      - "https://cwe.mitre.org/data/definitions/126.html"
+      - "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/characters-and-strings-str/str32-c"
+
+  - name: memcmp
+    overflow_possible: false
+    access: read
+    category: memory
+    condition: null
+    reason: "Chỉ đọc n byte của hai vùng để so sánh, không ghi. n quá lớn → over-read (CWE-125), không phải BOF-write."
+    safe_alternative: []
+    availability: { always: true, standard: "C89" }
+    cwe: [125]
+    sources:
+      - "https://man7.org/linux/man-pages/man3/memcmp.3.html"
+      - "https://cwe.mitre.org/data/definitions/125.html"

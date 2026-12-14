@@ -1,0 +1,788 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "bof-check",
+          "version": "0.1.0",
+          "informationUri": "https://cwe.mitre.org/data/definitions/120.html",
+          "rules": [
+            {
+              "id": "BOF-fgets",
+              "name": "BufferOverflow_fgets",
+              "shortDescription": {
+                "text": "Lời gọi fgets có thể gây buffer overflow"
+              },
+              "fullDescription": {
+                "text": "fgets ghi tối đa size−1 byte + `'\\0'`; an toàn khi size ≤ `sizeof(buf)`, tràn nếu size khai sai."
+              },
+              "help": {
+                "text": "Thay thế an toàn: `fgets(buf, sizeof buf, fp)`, getline",
+                "markdown": "Thay thế an toàn: `fgets(buf, sizeof buf, fp)`, `getline`"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man3/fgets.3.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "buffer-overflow",
+                  "external/cwe/cwe-805",
+                  "external/cwe/cwe-787"
+                ],
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "BOF-gets",
+              "name": "BufferOverflow_gets",
+              "shortDescription": {
+                "text": "Lời gọi gets có thể gây buffer overflow"
+              },
+              "fullDescription": {
+                "text": "Đọc stdin tới `'\\n'`/EOF, không có tham số size đích; không thể dùng an toàn (CWE-242)."
+              },
+              "help": {
+                "text": "Thay thế an toàn: fgets, getline, gets_s",
+                "markdown": "Thay thế an toàn: `fgets`, `getline`, `gets_s`"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/242.html",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "buffer-overflow",
+                  "external/cwe/cwe-242",
+                  "external/cwe/cwe-120",
+                  "external/cwe/cwe-787"
+                ],
+                "precision": "high"
+              }
+            },
+            {
+              "id": "BOF-memcpy",
+              "name": "BufferOverflow_memcpy",
+              "shortDescription": {
+                "text": "Lời gọi memcpy có thể gây buffer overflow"
+              },
+              "fullDescription": {
+                "text": "Copy đúng n byte, không biết size đích; an toàn chỉ khi n ≤ `sizeof(dest)`. SDL bổ sung vào danh sách cấm (2009)."
+              },
+              "help": {
+                "text": "Thay thế an toàn: memcpy_s, kiểm tra n ≤ `sizeof(dest)` trước khi gọi",
+                "markdown": "Thay thế an toàn: `memcpy_s`, kiểm tra n ≤ `sizeof(dest)` trước khi gọi"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man3/memcpy.3.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "buffer-overflow",
+                  "external/cwe/cwe-805",
+                  "external/cwe/cwe-787"
+                ],
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "BOF-read",
+              "name": "BufferOverflow_read",
+              "shortDescription": {
+                "text": "Lời gọi read có thể gây buffer overflow"
+              },
+              "fullDescription": {
+                "text": "Đọc tối đa count byte từ fd vào buf; tràn nếu count khai lớn hơn buf."
+              },
+              "help": {
+                "text": "Thay thế an toàn: `read(fd, buf, sizeof buf)`",
+                "markdown": "Thay thế an toàn: `read(fd, buf, sizeof buf)`"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man2/read.2.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "buffer-overflow",
+                  "external/cwe/cwe-805",
+                  "external/cwe/cwe-120",
+                  "external/cwe/cwe-787"
+                ],
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "BOF-scanf",
+              "name": "BufferOverflow_scanf",
+              "shortDescription": {
+                "text": "Lời gọi scanf có thể gây buffer overflow"
+              },
+              "fullDescription": {
+                "text": "`%s`/`%[` không width đọc tới khoảng trắng, không giới hạn số byte ghi vào đối số đích."
+              },
+              "help": {
+                "text": "Thay thế an toàn: scanf với width (vd `%31s`), fgets + sscanf, scanf_s",
+                "markdown": "Thay thế an toàn: scanf với width (vd `%31s`), fgets + sscanf, `scanf_s`"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man3/scanf.3.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "buffer-overflow",
+                  "external/cwe/cwe-676",
+                  "external/cwe/cwe-120",
+                  "external/cwe/cwe-787"
+                ],
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "BOF-sprintf",
+              "name": "BufferOverflow_sprintf",
+              "shortDescription": {
+                "text": "Lời gọi sprintf có thể gây buffer overflow"
+              },
+              "fullDescription": {
+                "text": "Ghi kết quả định dạng vào buffer mà không có tham số size đích; độ dài kết quả phụ thuộc dữ liệu."
+              },
+              "help": {
+                "text": "Thay thế an toàn: snprintf, sprintf_s",
+                "markdown": "Thay thế an toàn: `snprintf`, `sprintf_s`"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man3/sprintf.3.html",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "buffer-overflow",
+                  "external/cwe/cwe-676",
+                  "external/cwe/cwe-120",
+                  "external/cwe/cwe-787"
+                ],
+                "precision": "high"
+              }
+            },
+            {
+              "id": "BOF-strcat",
+              "name": "BufferOverflow_strcat",
+              "shortDescription": {
+                "text": "Lời gọi strcat có thể gây buffer overflow"
+              },
+              "fullDescription": {
+                "text": "Nối nguồn vào sau `'\\0'` của đích, không biết dung lượng còn lại của đích."
+              },
+              "help": {
+                "text": "Thay thế an toàn: strlcat, snprintf, strcat_s",
+                "markdown": "Thay thế an toàn: `strlcat`, `snprintf`, `strcat_s`"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man3/strcat.3.html",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "buffer-overflow",
+                  "external/cwe/cwe-676",
+                  "external/cwe/cwe-120",
+                  "external/cwe/cwe-787"
+                ],
+                "precision": "high"
+              }
+            },
+            {
+              "id": "BOF-strcpy",
+              "name": "BufferOverflow_strcpy",
+              "shortDescription": {
+                "text": "Lời gọi strcpy có thể gây buffer overflow"
+              },
+              "fullDescription": {
+                "text": "Copy tới khi gặp `'\\0'` nguồn, không kiểm tra size đích."
+              },
+              "help": {
+                "text": "Thay thế an toàn: strlcpy, snprintf, strcpy_s",
+                "markdown": "Thay thế an toàn: `strlcpy`, `snprintf`, `strcpy_s`"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/676.html",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "buffer-overflow",
+                  "external/cwe/cwe-676",
+                  "external/cwe/cwe-120",
+                  "external/cwe/cwe-787"
+                ],
+                "precision": "high"
+              }
+            },
+            {
+              "id": "BOF-strncat",
+              "name": "BufferOverflow_strncat",
+              "shortDescription": {
+                "text": "Lời gọi strncat có thể gây buffer overflow"
+              },
+              "fullDescription": {
+                "text": "Ngữ nghĩa n dễ hiểu sai → off-by-one hoặc tràn; SDL cấm."
+              },
+              "help": {
+                "text": "Thay thế an toàn: strlcat, strncat_s, snprintf",
+                "markdown": "Thay thế an toàn: `strlcat`, `strncat_s`, `snprintf`"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man3/strncat.3.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "buffer-overflow",
+                  "external/cwe/cwe-676",
+                  "external/cwe/cwe-193",
+                  "external/cwe/cwe-787"
+                ],
+                "precision": "medium"
+              }
+            },
+            {
+              "id": "BOF-strncpy",
+              "name": "BufferOverflow_strncpy",
+              "shortDescription": {
+                "text": "Lời gọi strncpy có thể gây buffer overflow"
+              },
+              "fullDescription": {
+                "text": "Có bound n nhưng không đảm bảo `'\\0'`; SDL cấm (không được dùng làm hàm thay thế cho strcpy)."
+              },
+              "help": {
+                "text": "Thay thế an toàn: strlcpy, snprintf, strncpy_s",
+                "markdown": "Thay thế an toàn: `strlcpy`, `snprintf`, `strncpy_s`"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man3/strncpy.3.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "buffer-overflow",
+                  "external/cwe/cwe-676",
+                  "external/cwe/cwe-170",
+                  "external/cwe/cwe-787"
+                ],
+                "precision": "medium"
+              }
+            }
+          ]
+        }
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "file:///D:/Git/Bof_check/"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "BOF-strcpy",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "strcpy: Copy tới khi gặp `'\\0'` nguồn, không kiểm tra size đích."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/false_positive.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "strcpy(buf, \"ok\"); // bofcheck: ignore - literal \"ok\" fits buf[16]"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bofcheck/v1": "413b8a3edc117e4e86d1"
+          },
+          "properties": {
+            "kbVerdict": "true",
+            "engine": "clang"
+          },
+          "suppressions": [
+            {
+              "kind": "inSource",
+              "justification": "literal \"ok\" fits buf[16]"
+            }
+          ]
+        },
+        {
+          "ruleId": "BOF-strcpy",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "strcpy: Copy tới khi gặp `'\\0'` nguồn, không kiểm tra size đích."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/limitations.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "strcpy(dst, src);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bofcheck/v1": "b29daf963b69af2910dc"
+          },
+          "properties": {
+            "kbVerdict": "true",
+            "engine": "clang"
+          }
+        },
+        {
+          "ruleId": "BOF-strcpy",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "strcpy: Copy tới khi gặp `'\\0'` nguồn, không kiểm tra size đích."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/limitations.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "COPY(a, src);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bofcheck/v1": "85a5fa8273bf3dc03b2b"
+          },
+          "properties": {
+            "kbVerdict": "true",
+            "engine": "clang"
+          }
+        },
+        {
+          "ruleId": "BOF-gets",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "gets: Đọc stdin tới `'\\n'`/EOF, không có tham số size đích; không thể dùng an toàn (CWE-242)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/vuln.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "gets(line);                              /* true: no bound at all */"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bofcheck/v1": "90a0649b2fe0ae8dd2ae"
+          },
+          "properties": {
+            "kbVerdict": "true",
+            "engine": "clang"
+          }
+        },
+        {
+          "ruleId": "BOF-strcpy",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "strcpy: Copy tới khi gặp `'\\0'` nguồn, không kiểm tra size đích."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/vuln.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "strcpy(name, input);                     /* true: no destination size */"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bofcheck/v1": "f325983abd496336f8c4"
+          },
+          "properties": {
+            "kbVerdict": "true",
+            "engine": "clang"
+          }
+        },
+        {
+          "ruleId": "BOF-strcat",
+          "ruleIndex": 6,
+          "level": "error",
+          "message": {
+            "text": "strcat: Nối nguồn vào sau `'\\0'` của đích, không biết dung lượng còn lại của đích."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/vuln.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "strcat(out, name);                       /* true */"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bofcheck/v1": "12dc3572413b45328b09"
+          },
+          "properties": {
+            "kbVerdict": "true",
+            "engine": "clang"
+          }
+        },
+        {
+          "ruleId": "BOF-sprintf",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "sprintf: Ghi kết quả định dạng vào buffer mà không có tham số size đích; độ dài kết quả phụ thuộc dữ liệu."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/vuln.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "sprintf(out, \"Hello %s\", input);         /* true */"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bofcheck/v1": "feb723b3aeae437817f1"
+          },
+          "properties": {
+            "kbVerdict": "true",
+            "engine": "clang"
+          }
+        },
+        {
+          "ruleId": "BOF-scanf",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "scanf: `%s` không có width: đọc không giới hạn vào buffer đích."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/vuln.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "scanf(\"%s\", name);                       /* true: %s without width */"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bofcheck/v1": "f2059de2dcc6d6d141cf"
+          },
+          "properties": {
+            "kbVerdict": "maybe",
+            "engine": "clang"
+          }
+        },
+        {
+          "ruleId": "BOF-scanf",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "scanf: `%63s` ghi tới 64 phần tử (kể cả `'\\0'`) nhưng `name` chỉ có 32."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/vuln.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "scanf(\"%63s\", name);                     /* true: width 63 > name[32] - 1 */"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bofcheck/v1": "39c0de755dc02feee470"
+          },
+          "properties": {
+            "kbVerdict": "maybe",
+            "engine": "clang"
+          }
+        },
+        {
+          "ruleId": "BOF-fgets",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "fgets: n = 256, `line` = 64 byte: ghi tới 256 byte vào buffer 64 byte."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/vuln.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "fgets(line, 256, stdin);                 /* true: 256 > sizeof line */"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bofcheck/v1": "9d1b50ef79de2ee506ac"
+          },
+          "properties": {
+            "kbVerdict": "maybe",
+            "engine": "clang"
+          }
+        },
+        {
+          "ruleId": "BOF-read",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "read: n = 128, `line` = 64 byte: ghi tới 128 byte vào buffer 64 byte."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/vuln.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "read(0, line, 128);                      /* true: 128 > 64 */"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bofcheck/v1": "ef163ced9a0ed473bcf2"
+          },
+          "properties": {
+            "kbVerdict": "maybe",
+            "engine": "clang"
+          }
+        },
+        {
+          "ruleId": "BOF-memcpy",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "memcpy: Không suy được giá trị `strlen(input)`. n > kích thước dest (n thường lấy từ dữ liệu ngoài / độ dài nguồn)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/vuln.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "memcpy(out, input, strlen(input));       /* maybe: length not known */"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bofcheck/v1": "b86793fd008078fe34b9"
+          },
+          "properties": {
+            "kbVerdict": "maybe",
+            "engine": "clang"
+          }
+        },
+        {
+          "ruleId": "BOF-strncpy",
+          "ruleIndex": 9,
+          "level": "warning",
+          "message": {
+            "text": "strncpy: n = 32, `name` = 32 byte: không tràn khi copy, nhưng nguồn dài ≥ n thì đích không có `'\\0'`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/vuln.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "strncpy(name, input, sizeof name);       /* maybe: may lack '\\0' */"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bofcheck/v1": "ddc8bb79772fd3d86321"
+          },
+          "properties": {
+            "kbVerdict": "maybe",
+            "engine": "clang"
+          }
+        },
+        {
+          "ruleId": "BOF-strncat",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "strncat: n = 128, `out` = 128 byte: n ≥ kích thước đích, tràn kể cả khi đích đang rỗng."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/vuln.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "strncat(out, input, sizeof out);         /* true: n >= sizeof out */"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bofcheck/v1": "ccc40f481b495ca1b907"
+          },
+          "properties": {
+            "kbVerdict": "maybe",
+            "engine": "clang"
+          }
+        },
+        {
+          "ruleId": "BOF-memcpy",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "memcpy: n = 64, `heap` = 16 byte: ghi tới 64 byte vào buffer 16 byte."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "samples/vuln.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "memcpy(heap, input, 64);                 /* true: 64 > malloc(16) */"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "bofcheck/v1": "092c208c57e629c989c0"
+          },
+          "properties": {
+            "kbVerdict": "maybe",
+            "engine": "clang"
+          }
+        }
+      ]
+    }
+  ]
+}

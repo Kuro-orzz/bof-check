@@ -1,0 +1,853 @@
+{
+  "tool": "bof-check",
+  "version": "0.1.0",
+  "kb_version": 1,
+  "started": "2026-12-13T17:15:55",
+  "targets": [
+    "samples"
+  ],
+  "files": [
+    {
+      "path": "samples/false_positive.c",
+      "engine": "clang",
+      "note": null
+    },
+    {
+      "path": "samples/limitations.c",
+      "engine": "clang",
+      "note": null
+    },
+    {
+      "path": "samples/safe.c",
+      "engine": "clang",
+      "note": null
+    },
+    {
+      "path": "samples/vuln.c",
+      "engine": "clang",
+      "note": null
+    }
+  ],
+  "summary": {
+    "true": 12,
+    "maybe": 2,
+    "false": 10,
+    "suppressed": 1,
+    "failing": 12,
+    "baseline": null
+  },
+  "findings": [
+    {
+      "path": "samples/false_positive.c",
+      "line": 23,
+      "column": 5,
+      "function": "strcpy",
+      "verdict": "true",
+      "kb_verdict": "true",
+      "access": "write",
+      "category": "copy",
+      "condition": null,
+      "analysis": "Copy tới khi gặp `'\\0'` nguồn, không kiểm tra size đích.",
+      "safe_alternative": [
+        "strlcpy",
+        "snprintf",
+        "strcpy_s"
+      ],
+      "cwe": [
+        676,
+        120,
+        787
+      ],
+      "snippet": "strcpy(buf, \"ok\"); // bofcheck: ignore - literal \"ok\" fits buf[16]",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": true,
+      "suppress_reason": "literal \"ok\" fits buf[16]",
+      "fingerprint": "413b8a3edc117e4e86d1",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/false_positive.c",
+      "line": 25,
+      "column": 12,
+      "function": "strcmp",
+      "verdict": "false",
+      "kb_verdict": "false",
+      "access": "read",
+      "category": "copy",
+      "condition": null,
+      "analysis": "Hàm chỉ đọc, không ghi vào buffer.",
+      "safe_alternative": [],
+      "cwe": [
+        126
+      ],
+      "snippet": "return strcmp(dst, src) + c;                   /* false: read-only */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "942b12689a80f5491347",
+      "is_new": null,
+      "flawfinder": false
+    },
+    {
+      "path": "samples/limitations.c",
+      "line": 10,
+      "column": 5,
+      "function": "strcpy",
+      "verdict": "true",
+      "kb_verdict": "true",
+      "access": "write",
+      "category": "copy",
+      "condition": null,
+      "analysis": "Copy tới khi gặp `'\\0'` nguồn, không kiểm tra size đích.",
+      "safe_alternative": [
+        "strlcpy",
+        "snprintf",
+        "strcpy_s"
+      ],
+      "cwe": [
+        676,
+        120,
+        787
+      ],
+      "snippet": "strcpy(dst, src);",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "b29daf963b69af2910dc",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/limitations.c",
+      "line": 17,
+      "column": 5,
+      "function": "strcpy",
+      "verdict": "true",
+      "kb_verdict": "true",
+      "access": "write",
+      "category": "copy",
+      "condition": null,
+      "analysis": "Copy tới khi gặp `'\\0'` nguồn, không kiểm tra size đích.",
+      "safe_alternative": [
+        "strlcpy",
+        "snprintf",
+        "strcpy_s"
+      ],
+      "cwe": [
+        676,
+        120,
+        787
+      ],
+      "snippet": "COPY(a, src);",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "85a5fa8273bf3dc03b2b",
+      "is_new": null,
+      "flawfinder": false
+    },
+    {
+      "path": "samples/safe.c",
+      "line": 13,
+      "column": 9,
+      "function": "fgets",
+      "verdict": "false",
+      "kb_verdict": "maybe",
+      "access": "write",
+      "category": "input",
+      "condition": "Tham số size lớn hơn kích thước thật của buffer (vd `fgets(buf, 256, fp)` với char buf[64]).",
+      "analysis": "n = 64, `msg` = 64 byte: n ≤ kích thước đích.",
+      "safe_alternative": [
+        "`fgets(buf, sizeof buf, fp)`",
+        "getline"
+      ],
+      "cwe": [
+        805,
+        787
+      ],
+      "snippet": "if (fgets(msg, sizeof msg, stdin) == NULL)",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "4f97e4a6f07e2da829a1",
+      "is_new": null,
+      "flawfinder": false
+    },
+    {
+      "path": "samples/safe.c",
+      "line": 15,
+      "column": 12,
+      "function": "strncmp",
+      "verdict": "false",
+      "kb_verdict": "false",
+      "access": "read",
+      "category": "copy",
+      "condition": null,
+      "analysis": "Hàm chỉ đọc, không ghi vào buffer.",
+      "safe_alternative": [],
+      "cwe": [
+        125
+      ],
+      "snippet": "return strncmp(user, name, sizeof name) == 0 && strlen(msg) > 0;",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "2317553b92051610f53f",
+      "is_new": null,
+      "flawfinder": false
+    },
+    {
+      "path": "samples/safe.c",
+      "line": 15,
+      "column": 53,
+      "function": "strlen",
+      "verdict": "false",
+      "kb_verdict": "false",
+      "access": "read",
+      "category": "copy",
+      "condition": null,
+      "analysis": "Hàm chỉ đọc, không ghi vào buffer.",
+      "safe_alternative": [],
+      "cwe": [
+        126
+      ],
+      "snippet": "return strncmp(user, name, sizeof name) == 0 && strlen(msg) > 0;",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "ff9c9cf10842e447ed87",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 15,
+      "column": 5,
+      "function": "gets",
+      "verdict": "true",
+      "kb_verdict": "true",
+      "access": "write",
+      "category": "input",
+      "condition": null,
+      "analysis": "Đọc stdin tới `'\\n'`/EOF, không có tham số size đích; không thể dùng an toàn (CWE-242).",
+      "safe_alternative": [
+        "fgets",
+        "getline",
+        "gets_s"
+      ],
+      "cwe": [
+        242,
+        120,
+        787
+      ],
+      "snippet": "gets(line);                              /* true: no bound at all */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "90a0649b2fe0ae8dd2ae",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 16,
+      "column": 5,
+      "function": "strcpy",
+      "verdict": "true",
+      "kb_verdict": "true",
+      "access": "write",
+      "category": "copy",
+      "condition": null,
+      "analysis": "Copy tới khi gặp `'\\0'` nguồn, không kiểm tra size đích.",
+      "safe_alternative": [
+        "strlcpy",
+        "snprintf",
+        "strcpy_s"
+      ],
+      "cwe": [
+        676,
+        120,
+        787
+      ],
+      "snippet": "strcpy(name, input);                     /* true: no destination size */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "f325983abd496336f8c4",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 17,
+      "column": 5,
+      "function": "strcat",
+      "verdict": "true",
+      "kb_verdict": "true",
+      "access": "write",
+      "category": "concat",
+      "condition": null,
+      "analysis": "Nối nguồn vào sau `'\\0'` của đích, không biết dung lượng còn lại của đích.",
+      "safe_alternative": [
+        "strlcat",
+        "snprintf",
+        "strcat_s"
+      ],
+      "cwe": [
+        676,
+        120,
+        787
+      ],
+      "snippet": "strcat(out, name);                       /* true */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "12dc3572413b45328b09",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 18,
+      "column": 5,
+      "function": "sprintf",
+      "verdict": "true",
+      "kb_verdict": "true",
+      "access": "write",
+      "category": "format-to-buffer",
+      "condition": null,
+      "analysis": "Ghi kết quả định dạng vào buffer mà không có tham số size đích; độ dài kết quả phụ thuộc dữ liệu.",
+      "safe_alternative": [
+        "snprintf",
+        "sprintf_s"
+      ],
+      "cwe": [
+        676,
+        120,
+        787
+      ],
+      "snippet": "sprintf(out, \"Hello %s\", input);         /* true */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "feb723b3aeae437817f1",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 20,
+      "column": 5,
+      "function": "scanf",
+      "verdict": "true",
+      "kb_verdict": "maybe",
+      "access": "write",
+      "category": "input",
+      "condition": "Format có `%s` hoặc `%[...]` không ghi width (hoặc width > kích thước buffer − 1).",
+      "analysis": "`%s` không có width: đọc không giới hạn vào buffer đích.",
+      "safe_alternative": [
+        "scanf với width (vd `%31s`)",
+        "fgets + sscanf",
+        "scanf_s"
+      ],
+      "cwe": [
+        676,
+        120,
+        787
+      ],
+      "snippet": "scanf(\"%s\", name);                       /* true: %s without width */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "f2059de2dcc6d6d141cf",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 21,
+      "column": 5,
+      "function": "scanf",
+      "verdict": "false",
+      "kb_verdict": "maybe",
+      "access": "write",
+      "category": "input",
+      "condition": "Format có `%s` hoặc `%[...]` không ghi width (hoặc width > kích thước buffer − 1).",
+      "analysis": "`%31s`: width 31 ≤ 32 − 1 (kích thước `name`).",
+      "safe_alternative": [
+        "scanf với width (vd `%31s`)",
+        "fgets + sscanf",
+        "scanf_s"
+      ],
+      "cwe": [
+        676,
+        120,
+        787
+      ],
+      "snippet": "scanf(\"%31s\", name);                     /* false: width 31 fits name[32] */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "10d48ab12a84d48c8333",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 22,
+      "column": 5,
+      "function": "scanf",
+      "verdict": "true",
+      "kb_verdict": "maybe",
+      "access": "write",
+      "category": "input",
+      "condition": "Format có `%s` hoặc `%[...]` không ghi width (hoặc width > kích thước buffer − 1).",
+      "analysis": "`%63s` ghi tới 64 phần tử (kể cả `'\\0'`) nhưng `name` chỉ có 32.",
+      "safe_alternative": [
+        "scanf với width (vd `%31s`)",
+        "fgets + sscanf",
+        "scanf_s"
+      ],
+      "cwe": [
+        676,
+        120,
+        787
+      ],
+      "snippet": "scanf(\"%63s\", name);                     /* true: width 63 > name[32] - 1 */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "39c0de755dc02feee470",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 24,
+      "column": 5,
+      "function": "fgets",
+      "verdict": "true",
+      "kb_verdict": "maybe",
+      "access": "write",
+      "category": "input",
+      "condition": "Tham số size lớn hơn kích thước thật của buffer (vd `fgets(buf, 256, fp)` với char buf[64]).",
+      "analysis": "n = 256, `line` = 64 byte: ghi tới 256 byte vào buffer 64 byte.",
+      "safe_alternative": [
+        "`fgets(buf, sizeof buf, fp)`",
+        "getline"
+      ],
+      "cwe": [
+        805,
+        787
+      ],
+      "snippet": "fgets(line, 256, stdin);                 /* true: 256 > sizeof line */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "9d1b50ef79de2ee506ac",
+      "is_new": null,
+      "flawfinder": false
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 25,
+      "column": 5,
+      "function": "fgets",
+      "verdict": "false",
+      "kb_verdict": "maybe",
+      "access": "write",
+      "category": "input",
+      "condition": "Tham số size lớn hơn kích thước thật của buffer (vd `fgets(buf, 256, fp)` với char buf[64]).",
+      "analysis": "n = 64, `line` = 64 byte: n ≤ kích thước đích.",
+      "safe_alternative": [
+        "`fgets(buf, sizeof buf, fp)`",
+        "getline"
+      ],
+      "cwe": [
+        805,
+        787
+      ],
+      "snippet": "fgets(line, sizeof line, stdin);         /* false */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "c82c2d92f20aa0e74cbb",
+      "is_new": null,
+      "flawfinder": false
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 26,
+      "column": 5,
+      "function": "read",
+      "verdict": "true",
+      "kb_verdict": "maybe",
+      "access": "write",
+      "category": "memory",
+      "condition": "count > kích thước buf.",
+      "analysis": "n = 128, `line` = 64 byte: ghi tới 128 byte vào buffer 64 byte.",
+      "safe_alternative": [
+        "`read(fd, buf, sizeof buf)`"
+      ],
+      "cwe": [
+        805,
+        120,
+        787
+      ],
+      "snippet": "read(0, line, 128);                      /* true: 128 > 64 */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "ef163ced9a0ed473bcf2",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 27,
+      "column": 5,
+      "function": "memcpy",
+      "verdict": "maybe",
+      "kb_verdict": "maybe",
+      "access": "write",
+      "category": "memory",
+      "condition": "n > kích thước dest (n thường lấy từ dữ liệu ngoài / độ dài nguồn).",
+      "analysis": "Không suy được giá trị `strlen(input)`. n > kích thước dest (n thường lấy từ dữ liệu ngoài / độ dài nguồn).",
+      "safe_alternative": [
+        "memcpy_s",
+        "kiểm tra n ≤ `sizeof(dest)` trước khi gọi"
+      ],
+      "cwe": [
+        805,
+        787
+      ],
+      "snippet": "memcpy(out, input, strlen(input));       /* maybe: length not known */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "b86793fd008078fe34b9",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 27,
+      "column": 24,
+      "function": "strlen",
+      "verdict": "false",
+      "kb_verdict": "false",
+      "access": "read",
+      "category": "copy",
+      "condition": null,
+      "analysis": "Hàm chỉ đọc, không ghi vào buffer.",
+      "safe_alternative": [],
+      "cwe": [
+        126
+      ],
+      "snippet": "memcpy(out, input, strlen(input));       /* maybe: length not known */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "8ecea5a9b33d7281001a",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 29,
+      "column": 5,
+      "function": "strncpy",
+      "verdict": "maybe",
+      "kb_verdict": "maybe",
+      "access": "write",
+      "category": "copy",
+      "condition": "n > `sizeof(dest)`; hoặc n = `sizeof(dest)` và nguồn dài ≥ n → đích KHÔNG kết thúc `'\\0'`, gây over-read/overflow ở thao tác sau.",
+      "analysis": "n = 32, `name` = 32 byte: không tràn khi copy, nhưng nguồn dài ≥ n thì đích không có `'\\0'`.",
+      "safe_alternative": [
+        "strlcpy",
+        "snprintf",
+        "strncpy_s"
+      ],
+      "cwe": [
+        676,
+        170,
+        787
+      ],
+      "snippet": "strncpy(name, input, sizeof name);       /* maybe: may lack '\\0' */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "ddc8bb79772fd3d86321",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 30,
+      "column": 5,
+      "function": "strncat",
+      "verdict": "true",
+      "kb_verdict": "maybe",
+      "access": "write",
+      "category": "concat",
+      "condition": "n > `sizeof(dest)` − `strlen(dest)` − 1 (n là số byte TỐI ĐA nối thêm, không phải size đích; strncat luôn ghi thêm `'\\0'`). Lỗi hay gặp: `strncat(d, s, sizeof d)`.",
+      "analysis": "n = 128, `out` = 128 byte: n ≥ kích thước đích, tràn kể cả khi đích đang rỗng.",
+      "safe_alternative": [
+        "strlcat",
+        "strncat_s",
+        "snprintf"
+      ],
+      "cwe": [
+        676,
+        193,
+        787
+      ],
+      "snippet": "strncat(out, input, sizeof out);         /* true: n >= sizeof out */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "ccc40f481b495ca1b907",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 31,
+      "column": 5,
+      "function": "strncat",
+      "verdict": "false",
+      "kb_verdict": "maybe",
+      "access": "write",
+      "category": "concat",
+      "condition": "n > `sizeof(dest)` − `strlen(dest)` − 1 (n là số byte TỐI ĐA nối thêm, không phải size đích; strncat luôn ghi thêm `'\\0'`). Lỗi hay gặp: `strncat(d, s, sizeof d)`.",
+      "analysis": "Dùng đúng mẫu `sizeof(dest) − strlen(dest) − 1`.",
+      "safe_alternative": [
+        "strlcat",
+        "strncat_s",
+        "snprintf"
+      ],
+      "cwe": [
+        676,
+        193,
+        787
+      ],
+      "snippet": "strncat(out, input, sizeof out - strlen(out) - 1); /* false: correct idiom */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "672c8ff1053e059514fe",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 31,
+      "column": 38,
+      "function": "strlen",
+      "verdict": "false",
+      "kb_verdict": "false",
+      "access": "read",
+      "category": "copy",
+      "condition": null,
+      "analysis": "Hàm chỉ đọc, không ghi vào buffer.",
+      "safe_alternative": [],
+      "cwe": [
+        126
+      ],
+      "snippet": "strncat(out, input, sizeof out - strlen(out) - 1); /* false: correct idiom */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "da80b6a7960c19c107bb",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 34,
+      "column": 5,
+      "function": "memcpy",
+      "verdict": "true",
+      "kb_verdict": "maybe",
+      "access": "write",
+      "category": "memory",
+      "condition": "n > kích thước dest (n thường lấy từ dữ liệu ngoài / độ dài nguồn).",
+      "analysis": "n = 64, `heap` = 16 byte: ghi tới 64 byte vào buffer 16 byte.",
+      "safe_alternative": [
+        "memcpy_s",
+        "kiểm tra n ≤ `sizeof(dest)` trước khi gọi"
+      ],
+      "cwe": [
+        805,
+        787
+      ],
+      "snippet": "memcpy(heap, input, 64);                 /* true: 64 > malloc(16) */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "092c208c57e629c989c0",
+      "is_new": null,
+      "flawfinder": true
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": 37,
+      "column": 9,
+      "function": "strcmp",
+      "verdict": "false",
+      "kb_verdict": "false",
+      "access": "read",
+      "category": "copy",
+      "condition": null,
+      "analysis": "Hàm chỉ đọc, không ghi vào buffer.",
+      "safe_alternative": [],
+      "cwe": [
+        126
+      ],
+      "snippet": "if (strcmp(name, \"admin\") == 0)          /* false: read-only */",
+      "engine": "clang",
+      "needs_manual_review": false,
+      "suppressed": false,
+      "suppress_reason": null,
+      "fingerprint": "6925065cd8c4762ee95e",
+      "is_new": null,
+      "flawfinder": false
+    }
+  ],
+  "flawfinder_only": [
+    {
+      "path": "samples/false_positive.c",
+      "line": "7",
+      "function": "read",
+      "level": "1",
+      "category": "buffer",
+      "warning": "Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).",
+      "cwe": "CWE-120, CWE-20"
+    },
+    {
+      "path": "samples/false_positive.c",
+      "line": "8",
+      "function": "strcpy",
+      "level": "4",
+      "category": "buffer",
+      "warning": "Does not check for buffer overflows when copying to destination [MS-banned] (CWE-120).",
+      "cwe": "CWE-120"
+    },
+    {
+      "path": "samples/false_positive.c",
+      "line": "17",
+      "function": "char",
+      "level": "2",
+      "category": "buffer",
+      "warning": "Statically-sized arrays can be improperly restricted, leading to potential overflows or other issues (CWE-119!/CWE-120).",
+      "cwe": "CWE-119!/CWE-120"
+    },
+    {
+      "path": "samples/limitations.c",
+      "line": "7",
+      "function": "strcpy",
+      "level": "4",
+      "category": "buffer",
+      "warning": "Does not check for buffer overflows when copying to destination [MS-banned] (CWE-120).",
+      "cwe": "CWE-120"
+    },
+    {
+      "path": "samples/limitations.c",
+      "line": "14",
+      "function": "char",
+      "level": "2",
+      "category": "buffer",
+      "warning": "Statically-sized arrays can be improperly restricted, leading to potential overflows or other issues (CWE-119!/CWE-120).",
+      "cwe": "CWE-119!/CWE-120"
+    },
+    {
+      "path": "samples/limitations.c",
+      "line": "15",
+      "function": "strcpy",
+      "level": "4",
+      "category": "buffer",
+      "warning": "Does not check for buffer overflows when copying to destination [MS-banned] (CWE-120).",
+      "cwe": "CWE-120"
+    },
+    {
+      "path": "samples/safe.c",
+      "line": "8",
+      "function": "char",
+      "level": "2",
+      "category": "buffer",
+      "warning": "Statically-sized arrays can be improperly restricted, leading to potential overflows or other issues (CWE-119!/CWE-120).",
+      "cwe": "CWE-119!/CWE-120"
+    },
+    {
+      "path": "samples/safe.c",
+      "line": "9",
+      "function": "char",
+      "level": "2",
+      "category": "buffer",
+      "warning": "Statically-sized arrays can be improperly restricted, leading to potential overflows or other issues (CWE-119!/CWE-120).",
+      "cwe": "CWE-119!/CWE-120"
+    },
+    {
+      "path": "samples/safe.c",
+      "line": "12",
+      "function": "snprintf",
+      "level": "0",
+      "category": "format",
+      "warning": "If format strings can be influenced by an attacker, they can be exploited, and note that sprintf variations do not always \\0-terminate (CWE-134).",
+      "cwe": "CWE-134"
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": "11",
+      "function": "char",
+      "level": "2",
+      "category": "buffer",
+      "warning": "Statically-sized arrays can be improperly restricted, leading to potential overflows or other issues (CWE-119!/CWE-120).",
+      "cwe": "CWE-119!/CWE-120"
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": "12",
+      "function": "char",
+      "level": "2",
+      "category": "buffer",
+      "warning": "Statically-sized arrays can be improperly restricted, leading to potential overflows or other issues (CWE-119!/CWE-120).",
+      "cwe": "CWE-119!/CWE-120"
+    },
+    {
+      "path": "samples/vuln.c",
+      "line": "13",
+      "function": "char",
+      "level": "2",
+      "category": "buffer",
+      "warning": "Statically-sized arrays can be improperly restricted, leading to potential overflows or other issues (CWE-119!/CWE-120).",
+      "cwe": "CWE-119!/CWE-120"
+    }
+  ],
+  "flawfinder_note": null
+}

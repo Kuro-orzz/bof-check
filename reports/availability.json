@@ -1,0 +1,2761 @@
+{
+  "generated": "2026-12-13T17:48:56",
+  "toolchains": [
+    {
+      "label": "local:gcc",
+      "compiler": "gcc.EXE (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 15.1.0",
+      "libc": "x86_64-w64-mingw32",
+      "error": null
+    },
+    {
+      "label": "gcc:9",
+      "compiler": "gcc (GCC) 9.5.0",
+      "libc": "ldd (Debian GLIBC 2.31-13+deb11u9) 2.31",
+      "error": null
+    },
+    {
+      "label": "gcc:11",
+      "compiler": "gcc (GCC) 11.5.0",
+      "libc": "ldd (Debian GLIBC 2.31-13+deb11u10) 2.31",
+      "error": null
+    },
+    {
+      "label": "gcc:13",
+      "compiler": "gcc (GCC) 13.5.0",
+      "libc": "ldd (Debian GLIBC 2.36-9+deb12u14) 2.36",
+      "error": null
+    },
+    {
+      "label": "gcc:14",
+      "compiler": "gcc (GCC) 14.4.0",
+      "libc": "ldd (Debian GLIBC 2.41-12+deb13u5) 2.41",
+      "error": null
+    },
+    {
+      "label": "silkeh/clang:14",
+      "compiler": "Debian clang version 14.0.6",
+      "libc": "ldd (Debian GLIBC 2.31-13+deb11u14) 2.31",
+      "error": null
+    },
+    {
+      "label": "silkeh/clang:17",
+      "compiler": "Debian clang version 17.0.6 (++20231208085813+6009708b4367-1~exp1~20231208085906.81)",
+      "libc": "ldd (Debian GLIBC 2.36-9+deb12u14) 2.36",
+      "error": null
+    },
+    {
+      "label": "silkeh/clang:18",
+      "compiler": "Debian clang version 18.1.8 (++20240731024826+3b5b5c1ec4a3-1~exp1~20240731144843.145)",
+      "libc": "ldd (Debian GLIBC 2.36-9+deb12u14) 2.36",
+      "error": null
+    }
+  ],
+  "cells": {
+    "gets": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "p_gets.c:13:11: error: implicit declaration of function 'gets'; did you mean 'fgets'? [-Werror=implicit-function-declaration]",
+        "link_warning": "the `gets' function is dangerous and should not be used."
+      },
+      "gcc:11": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "p_gets.c:13:11: error: implicit declaration of function 'gets'; did you mean 'fgets'? [-Werror=implicit-function-declaration]",
+        "link_warning": "the `gets' function is dangerous and should not be used."
+      },
+      "gcc:13": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "p_gets.c:13:11: error: implicit declaration of function 'gets'; did you mean 'fgets'? [-Werror=implicit-function-declaration]",
+        "link_warning": "the `gets' function is dangerous and should not be used."
+      },
+      "gcc:14": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "p_gets.c:13:11: error: implicit declaration of function 'gets'; did you mean 'fgets'? [-Wimplicit-function-declaration]",
+        "link_warning": "the `gets' function is dangerous and should not be used."
+      },
+      "silkeh/clang:14": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "p_gets.c:13:11: error: implicit declaration of function 'gets' is invalid in C99 [-Werror,-Wimplicit-function-declaration]",
+        "link_warning": "the `gets' function is dangerous and should not be used."
+      },
+      "silkeh/clang:17": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "p_gets.c:13:11: error: call to undeclared function 'gets'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+        "link_warning": "the `gets' function is dangerous and should not be used."
+      },
+      "silkeh/clang:18": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "p_gets.c:13:11: error: call to undeclared function 'gets'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+        "link_warning": "the `gets' function is dangerous and should not be used."
+      }
+    },
+    "scanf": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "fscanf": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "sscanf": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "vscanf": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "vfscanf": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "vsscanf": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "fgets": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "strcpy": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "stpcpy": {
+      "local:gcc": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_stpcpy.c:13:11: error: implicit declaration of function 'stpcpy'; did you mean 'strcpy'? [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "wcscpy": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "strncpy": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "stpncpy": {
+      "local:gcc": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_stpncpy.c:13:11: error: implicit declaration of function 'stpncpy'; did you mean 'strncpy'? [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "wcsncpy": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "strcat": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "wcscat": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "strncat": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "wcsncat": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "sprintf": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "vsprintf": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "memcpy": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "memmove": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "memset": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "bcopy": {
+      "local:gcc": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_bcopy.c:13:11: error: implicit declaration of function 'bcopy' [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "read": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "fread": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "recv": {
+      "local:gcc": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_recv.c:6:10: fatal error: sys/socket.h: No such file or directory",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "getwd": {
+      "local:gcc": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_getwd.c:13:11: error: implicit declaration of function 'getwd'; did you mean 'getcwd'? [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "deprecated",
+        "declared": true,
+        "deprecated": true,
+        "links": true,
+        "compile_note": "",
+        "link_warning": "the `getwd' function is dangerous and should not be used."
+      },
+      "gcc:11": {
+        "status": "deprecated",
+        "declared": true,
+        "deprecated": true,
+        "links": true,
+        "compile_note": "",
+        "link_warning": "the `getwd' function is dangerous and should not be used."
+      },
+      "gcc:13": {
+        "status": "deprecated",
+        "declared": true,
+        "deprecated": true,
+        "links": true,
+        "compile_note": "",
+        "link_warning": "the `getwd' function is dangerous and should not be used."
+      },
+      "gcc:14": {
+        "status": "deprecated",
+        "declared": true,
+        "deprecated": true,
+        "links": true,
+        "compile_note": "",
+        "link_warning": "the `getwd' function is dangerous and should not be used."
+      },
+      "silkeh/clang:14": {
+        "status": "deprecated",
+        "declared": true,
+        "deprecated": true,
+        "links": true,
+        "compile_note": "",
+        "link_warning": "the `getwd' function is dangerous and should not be used."
+      },
+      "silkeh/clang:17": {
+        "status": "deprecated",
+        "declared": true,
+        "deprecated": true,
+        "links": true,
+        "compile_note": "",
+        "link_warning": "the `getwd' function is dangerous and should not be used."
+      },
+      "silkeh/clang:18": {
+        "status": "deprecated",
+        "declared": true,
+        "deprecated": true,
+        "links": true,
+        "compile_note": "",
+        "link_warning": "the `getwd' function is dangerous and should not be used."
+      }
+    },
+    "realpath": {
+      "local:gcc": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_realpath.c:13:11: error: implicit declaration of function 'realpath' [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "strcmp": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "strncmp": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "strlen": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "memcmp": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "strlcpy": {
+      "local:gcc": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strlcpy.c:13:11: error: implicit declaration of function 'strlcpy'; did you mean 'strncpy'? [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strlcpy.c:13:11: error: implicit declaration of function 'strlcpy'; did you mean 'strncpy'? [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strlcpy.c:13:11: error: implicit declaration of function 'strlcpy'; did you mean 'strncpy'? [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strlcpy.c:13:11: error: implicit declaration of function 'strlcpy'; did you mean 'strncpy'? [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strlcpy.c:13:11: error: implicit declaration of function 'strlcpy' is invalid in C99 [-Werror,-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strlcpy.c:13:11: error: call to undeclared function 'strlcpy'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strlcpy.c:13:11: error: call to undeclared function 'strlcpy'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      }
+    },
+    "strlcat": {
+      "local:gcc": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strlcat.c:13:11: error: implicit declaration of function 'strlcat'; did you mean 'strncat'? [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strlcat.c:13:11: error: implicit declaration of function 'strlcat'; did you mean 'strncat'? [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strlcat.c:13:11: error: implicit declaration of function 'strlcat'; did you mean 'strncat'? [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strlcat.c:13:11: error: implicit declaration of function 'strlcat'; did you mean 'strncat'? [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strlcat.c:13:11: error: implicit declaration of function 'strlcat' is invalid in C99 [-Werror,-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strlcat.c:13:11: error: call to undeclared function 'strlcat'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strlcat.c:13:11: error: call to undeclared function 'strlcat'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      }
+    },
+    "wcslcpy": {
+      "local:gcc": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_wcslcpy.c:13:11: error: implicit declaration of function 'wcslcpy'; did you mean 'wcsncpy'? [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_wcslcpy.c:13:11: error: implicit declaration of function 'wcslcpy'; did you mean 'wcsncpy'? [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_wcslcpy.c:13:11: error: implicit declaration of function 'wcslcpy'; did you mean 'wcsncpy'? [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_wcslcpy.c:13:11: error: implicit declaration of function 'wcslcpy'; did you mean 'wcsncpy'? [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_wcslcpy.c:13:11: error: implicit declaration of function 'wcslcpy' is invalid in C99 [-Werror,-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_wcslcpy.c:13:11: error: call to undeclared function 'wcslcpy'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_wcslcpy.c:13:11: error: call to undeclared function 'wcslcpy'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      }
+    },
+    "snprintf": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "getline": {
+      "local:gcc": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_getline.c:13:11: error: implicit declaration of function 'getline' [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      }
+    },
+    "strcpy_s": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strcpy_s.c:14:11: error: implicit declaration of function 'strcpy_s'; did you mean 'strcpy'? [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strcpy_s.c:14:11: error: implicit declaration of function 'strcpy_s'; did you mean 'strcpy'? [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strcpy_s.c:14:11: error: implicit declaration of function 'strcpy_s'; did you mean 'strcpy'? [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strcpy_s.c:14:11: error: implicit declaration of function 'strcpy_s'; did you mean 'strcpy'? [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strcpy_s.c:14:11: error: implicit declaration of function 'strcpy_s' is invalid in C99 [-Werror,-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strcpy_s.c:14:11: error: call to undeclared function 'strcpy_s'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_strcpy_s.c:14:11: error: call to undeclared function 'strcpy_s'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      }
+    },
+    "gets_s": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_gets_s.c:14:11: error: implicit declaration of function 'gets_s' [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_gets_s.c:14:11: error: implicit declaration of function 'gets_s' [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_gets_s.c:14:11: error: implicit declaration of function 'gets_s' [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_gets_s.c:14:11: error: implicit declaration of function 'gets_s' [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_gets_s.c:14:11: error: implicit declaration of function 'gets_s' is invalid in C99 [-Werror,-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_gets_s.c:14:11: error: call to undeclared function 'gets_s'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_gets_s.c:14:11: error: call to undeclared function 'gets_s'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      }
+    },
+    "memcpy_s": {
+      "local:gcc": {
+        "status": "ok",
+        "declared": true,
+        "deprecated": false,
+        "links": true,
+        "compile_note": "",
+        "link_warning": ""
+      },
+      "gcc:9": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_memcpy_s.c:14:11: error: implicit declaration of function 'memcpy_s'; did you mean 'memcpy'? [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:11": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_memcpy_s.c:14:11: error: implicit declaration of function 'memcpy_s'; did you mean 'memcpy'? [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:13": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_memcpy_s.c:14:11: error: implicit declaration of function 'memcpy_s'; did you mean 'memcpy'? [-Werror=implicit-function-declaration]",
+        "link_warning": ""
+      },
+      "gcc:14": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_memcpy_s.c:14:11: error: implicit declaration of function 'memcpy_s'; did you mean 'memcpy'? [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "silkeh/clang:14": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_memcpy_s.c:14:11: error: implicit declaration of function 'memcpy_s' is invalid in C99 [-Werror,-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "silkeh/clang:17": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_memcpy_s.c:14:11: error: call to undeclared function 'memcpy_s'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      },
+      "silkeh/clang:18": {
+        "status": "unavailable",
+        "declared": false,
+        "deprecated": false,
+        "links": false,
+        "compile_note": "p_memcpy_s.c:14:11: error: call to undeclared function 'memcpy_s'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+        "link_warning": ""
+      }
+    }
+  }
+}
